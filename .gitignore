@@ -1,3 +1,30 @@
-node_modules
-.env
+# Dépendances (se réinstallent avec npm install)
+node_modules/
 
+# Variables d'environnement et secrets
+.env
+.env.*
+!.env.exemple
+
+# Clés et certificats privés
+*.pem
+*.key
+id_rsa*
+id_ed25519*
+
+# Identifiants AWS et Kubernetes
+.aws/
+credentials
+kubeconfig
+*.kubeconfig
+
+# Ansible : mot de passe du coffre
+.vault-pass*
+*.vault-pass
+
+# Certificats propres à mon PC (Kaspersky)
+app/certs/*.crt
+
+# Fichiers temporaires
+*.log
+.DS_Store
