@@ -1,0 +1,42 @@
+name: nexora
+
+services:
+  api:
+    build: 
+      context: ../app
+      args:
+        VERSION: dev
+    ports:
+      - "3000:3000"
+    environment:
+      - ENVIRONNEMENT=developpement
+      - ENTREPRISE=NEXORA
+      - CLE_API=${CLE_API}
+    depends_on:
+      base:
+        condition: service_healthy
+
+  base:
+    image: postgres:16-alpine
+    environment:
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
+      - POSTGRES_DB=nexora
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "postgres"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+
+  adminer:
+    image: adminer:latest 
+    ports:
+      - "8082:8080"
+    depends_on:
+      base:
+        condition: service_healthy
+
+volumes:
+  db-data:
